@@ -11,32 +11,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
   styleUrls: ['./photodetail.component.css']
 })
 export class PhotodetailComponent implements OnInit {
- scrollPercentage: number = 0;
-
-  @HostListener('window:scroll', ['$event'])
-  onWindowScroll(event: Event) {
-    // 取得當前卷軸位置
-    const scrollPosition = window.scrollY || document.documentElement.scrollTop;
-    // 取得頁面總高度
-    const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    // 計算百分比
-    this.scrollPercentage = totalHeight > 0 ? (scrollPosition / totalHeight) * 100 : 0;
-    console.log('當前卷軸百分比:', this.scrollPercentage.toFixed(1) + '%');
-
-
-
-    if(this.scrollPercentage>=40 && this.scrollPercentage<=80) {
-      this.isScrolling = true;
-    }
-    else if(this.scrollPercentage >80) {
-      this.isScrolling = false;
-    }
-
-  }
-
-
-
+  scrollPercentage: number = 0;
   selectedPhotos:any = null;
+  currentIndex = 0;
+  panelCount = 5;
+  isScrolling = false;
+  scrollAccumulator = 0;
+  scrollThreshold = 80;
+
+
   photos = [
     {name:'住宅空間',
       photos:[
@@ -71,13 +54,7 @@ export class PhotodetailComponent implements OnInit {
 
   ];
 
-
-  constructor(private route: ActivatedRoute, private viewportScroller: ViewportScroller,private cdr:ChangeDetectorRef) {
-    gsap.registerPlugin(ScrollTrigger);
-    this.route.params.subscribe(x=>{
-      console.log(x);
-    })
-   }
+  panels = ['Panel 1', 'Panel 2', 'Panel 3', 'Panel 4', 'Panel 5'];
 
   ngOnInit(): void {
 
@@ -88,14 +65,34 @@ export class PhotodetailComponent implements OnInit {
       console.log(this.selectedPhotos)
       this.viewportScroller.scrollToPosition([0, 0]); // 滾動到頂部
     });
+  }
 
-  } panels = ['Panel 1', 'Panel 2', 'Panel 3', 'Panel 4', 'Panel 5'];
-  currentIndex = 0;
-  panelCount = 5;
-  isScrolling = false;
-  scrollAccumulator = 0;
-  scrollThreshold = 80;
+  @HostListener('window:scroll', ['$event'])
+  onWindowScroll(event: Event) {
+    // 取得當前卷軸位置
+    const scrollPosition = window.scrollY || document.documentElement.scrollTop;
+    // 取得頁面總高度
+    const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    // 計算百分比
+    this.scrollPercentage = totalHeight > 0 ? (scrollPosition / totalHeight) * 100 : 0;
+    console.log('當前卷軸百分比:', this.scrollPercentage.toFixed(1) + '%');
 
+
+
+    if(this.scrollPercentage>=40 && this.scrollPercentage<=80) {
+      this.isScrolling = true;
+    }
+    else if(this.scrollPercentage >80) {
+      this.isScrolling = false;
+    }
+
+  }
+  constructor(private route: ActivatedRoute, private viewportScroller: ViewportScroller,private cdr:ChangeDetectorRef) {
+    gsap.registerPlugin(ScrollTrigger);
+    this.route.params.subscribe(x=>{
+      console.log(x);
+    })
+   }
   @HostListener('wheel', ['$event'])
   onWheel(event: WheelEvent) {
 event.preventDefault();
