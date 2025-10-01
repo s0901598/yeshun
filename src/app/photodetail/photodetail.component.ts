@@ -56,6 +56,13 @@ export class PhotodetailComponent implements OnInit {
 
   panels = ['Panel 1', 'Panel 2', 'Panel 3', 'Panel 4', 'Panel 5'];
 
+  constructor(private route: ActivatedRoute, private viewportScroller: ViewportScroller,private cdr:ChangeDetectorRef) {
+    gsap.registerPlugin(ScrollTrigger);
+    this.route.params.subscribe(x=>{
+      console.log(x);
+    })
+   }
+
   ngOnInit(): void {
 
     this.route.paramMap.subscribe(params => {
@@ -87,12 +94,7 @@ export class PhotodetailComponent implements OnInit {
     }
 
   }
-  constructor(private route: ActivatedRoute, private viewportScroller: ViewportScroller,private cdr:ChangeDetectorRef) {
-    gsap.registerPlugin(ScrollTrigger);
-    this.route.params.subscribe(x=>{
-      console.log(x);
-    })
-   }
+ 
   @HostListener('wheel', ['$event'])
   onWheel(event: WheelEvent) {
 event.preventDefault();
